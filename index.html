@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BID4ME.IO — The Trial of the Century</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --parchment: #F2E8D0;
+  --parchment-dark: #E0CEA8;
+  --parchment-deep: #C9B48A;
+  --ink: #1a0f05;
+  --ink-light: #2d1f0d;
+  --blood: #7B1C1C;
+  --blood-bright: #A82020;
+  --brass: #B8860B;
+  --brass-bright: #D4A017;
+  --amber-glow: #E8A020;
+  --stone: #5a4a35;
+  --stone-light: #7a6a55;
+  --cream: #FAF3E0;
+  --verdict-green: #1a4a1a;
+  --verdict-red: #6b0f0f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--parchment);
+  font-family: 'IM Fell English', serif;
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* GRAIN TEXTURE */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(26,15,5,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--brass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 58px;
+}
+
+.nav-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--parchment);
+  letter-spacing: 3px;
+}
+
+.nav-logo span { color: var(--brass-bright); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--parchment-deep);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--brass-bright); }
+
+.nav-cta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  background: var(--blood);
+  color: var(--parchment);
+  border: none;
+  padding: 8px 20px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.nav-cta:hover { background: var(--blood-bright); }
+
+/* ═══════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: 
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(232,160,32,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 20% 50%, rgba(184,134,11,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 40% at 80% 50%, rgba(184,134,11,0.1) 0%, transparent 50%),
+    linear-gradient(to bottom, #3a2010 0%, #5a3520 15%, #8B5E35 30%, #C49A5A 45%, var(--parchment) 65%);
+}
+
+/* STAINED GLASS LIGHT RAYS */
+.light-rays {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ray {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 100%;
+  transform-origin: top center;
+  opacity: 0;
+  animation: ray-appear 3s ease forwards;
+}
+
+.ray-1 { left: 30%; background: linear-gradient(to bottom, rgba(255,200,80,0.18), transparent); transform: rotate(-12deg); animation-delay: 0.5s; }
+.ray-2 { left: 40%; background: linear-gradient(to bottom, rgba(255,160,40,0.14), transparent); transform: rotate(-5deg); animation-delay: 0.8s; }
+.ray-3 { left: 48%; background: linear-gradient(to bottom, rgba(255,220,100,0.22), transparent); transform: rotate(0deg); animation-delay: 0.2s; }
+.ray-4 { left: 55%; background: linear-gradient(to bottom, rgba(255,160,40,0.14), transparent); transform: rotate(5deg); animation-delay: 1s; }
+.ray-5 { left: 63%; background: linear-gradient(to bottom, rgba(255,200,80,0.18), transparent); transform: rotate(12deg); animation-delay: 0.6s; }
+
+@keyframes ray-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* HERO NEWSPAPER BANNER */
+.hero-banner {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 90px 20px 20px;
+  animation: banner-drop 1s ease forwards;
+}
+
+@keyframes banner-drop {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.edition-line {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: var(--parchment);
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.masthead {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--cream);
+  text-shadow:
+    0 0 60px rgba(232,160,32,0.5),
+    0 2px 0 rgba(0,0,0,0.5),
+    0 4px 20px rgba(0,0,0,0.4);
+  letter-spacing: 6px;
+}
+
+.masthead .io { color: var(--brass-bright); }
+.masthead .four { color: var(--blood-bright); }
+
+.masthead-rule {
+  width: 100%;
+  max-width: 700px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(232,160,32,0.6), rgba(255,255,255,0.3), rgba(232,160,32,0.6), transparent);
+  margin: 12px auto;
+}
+
+.tagline-main {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-style: italic;
+  color: var(--parchment);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ═══════════════════════════════════════
+   STAGE SCENE
+═══════════════════════════════════════ */
+.stage-scene {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  animation: stage-rise 1.5s ease 0.5s both;
+}
+
+@keyframes stage-rise {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stage-scene svg {
+  width: 100%;
+  display: block;
+}
+
+/* ═══════════════════════════════════════
+   BREAKING NEWS TICKER
+═══════════════════════════════════════ */
+.ticker-bar {
+  position: relative;
+  z-index: 20;
+  background: var(--blood);
+  border-top: 2px solid var(--brass);
+  border-bottom: 2px solid var(--brass);
+  overflow: hidden;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--brass-bright);
+  background: var(--ink);
+  padding: 4px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.ticker-track {
+  overflow: hidden;
+  flex: 1;
+}
+
+.ticker-content {
+  display: inline-flex;
+  gap: 60px;
+  animation: ticker-scroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-content span {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.8rem;
+  color: var(--parchment);
+  letter-spacing: 1px;
+}
+
+.ticker-content span::before {
+  content: '◆ ';
+  color: var(--brass-bright);
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════
+   DOSSIER SECTION
+═══════════════════════════════════════ */
+.dossier-section {
+  background: var(--cream);
+  padding: 80px 5%;
+  position: relative;
+  border-bottom: 3px double var(--parchment-deep);
+}
+
+.dossier-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 50% 30% at 100% 50%, rgba(184,134,11,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 0% 50%, rgba(123,28,28,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 50px;
+}
+
+.section-rule::before,
+.section-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--parchment-deep));
+}
+.section-rule::after {
+  background: linear-gradient(to left, transparent, var(--parchment-deep));
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: var(--stone);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* EPSTEIN PROFILE */
+.accused-card {
+  background: var(--parchment);
+  border: 1px solid var(--parchment-deep);
+  padding: 24px;
+  position: relative;
+  box-shadow: 4px 4px 20px rgba(26,15,5,0.15);
+}
+
+.accused-card::before {
+  content: 'CASE NO. B4M-2025-001';
+  position: absolute;
+  top: -10px; left: 20px;
+  background: var(--blood);
+  color: var(--parchment);
+  font-family: 'Cinzel', serif;
+  font-size: 7px;
+  letter-spacing: 2px;
+  padding: 2px 8px;
+}
+
+.accused-photo-frame {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #1a1208, #2d2010);
+  border: 3px solid var(--parchment-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* Epstein silhouette using CSS shapes */
+.epstein-figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ep-head {
+  width: 70px;
+  height: 80px;
+  background: #2a1f10;
+  border-radius: 35px 35px 30px 30px;
+  position: relative;
+  border: 1px solid #3a2a18;
+}
+
+.ep-head::before {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 8px; right: 8px;
+  height: 15px;
+  background: #2a1f10;
+  border-radius: 0 0 10px 10px;
+}
+
+.ep-hair {
+  position: absolute;
+  top: -8px;
+  left: -5px; right: -5px;
+  height: 30px;
+  background: #1a1208;
+  border-radius: 40px 40px 0 0;
+}
+
+.ep-face-detail {
+  position: absolute;
+  top: 30px;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ep-eyes {
+  display: flex;
+  gap: 14px;
+}
+.ep-eye {
+  width: 10px;
+  height: 7px;
+  background: #0d0905;
+  border-radius: 50%;
+}
+
+.ep-nose {
+  width: 6px;
+  height: 9px;
+  background: #251a0d;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.ep-mouth {
+  width: 20px;
+  height: 5px;
+  background: #1a1008;
+  border-radius: 2px;
+}
+
+.ep-suit {
+  width: 100px;
+  height: 130px;
+  background: linear-gradient(to bottom, #1a1510, #0d0a07);
+  clip-path: polygon(20% 0%, 80% 0%, 90% 100%, 10% 100%);
+  margin-top: -5px;
+  position: relative;
+}
+
+.ep-tie {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 60px;
+  background: var(--blood);
+  clip-path: polygon(30% 0%, 70% 0%, 90% 100%, 10% 100%);
+  opacity: 0.7;
+}
+
+.ep-collar-l, .ep-collar-r {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 30px;
+  background: #FAF3E0;
+  opacity: 0.15;
+}
+.ep-collar-l { left: 28%; clip-path: polygon(100% 0%, 0% 100%, 100% 100%); }
+.ep-collar-r { right: 28%; clip-path: polygon(0% 0%, 100% 100%, 0% 100%); }
+
+/* PHOTO VIGNETTE + LABEL */
+.photo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(10,6,2,0.6) 100%);
+  pointer-events: none;
+}
+
+.accused-photo-frame::after {
+  content: '⚠ ON TRIAL';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--blood);
+  color: var(--parchment);
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.accused-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.accused-years {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--stone);
+  margin-bottom: 12px;
+}
+
+.accused-charges {
+  border-top: 1px solid var(--parchment-deep);
+  padding-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--ink-light);
+}
+
+.charge-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.charge-item::before {
+  content: '▸';
+  color: var(--blood);
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  margin-top: 2px;
+}
+
+/* CENTER DOSSIER */
+.center-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dossier-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+
+.dossier-subhead {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--stone);
+  margin-bottom: 16px;
+}
+
+.dossier-body {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--ink-light);
+  column-count: 2;
+  column-gap: 24px;
+  column-rule: 1px solid var(--parchment-deep);
+}
+
+.dossier-body p { margin-bottom: 12px; }
+
+.dossier-body .drop-cap::first-letter {
+  float: left;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  margin: 4px 8px 0 0;
+  color: var(--blood);
+}
+
+.osint-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.osint-tag {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  background: var(--parchment-dark);
+  color: var(--stone);
+  padding: 3px 8px;
+  border: 1px solid var(--parchment-deep);
+}
+
+.osint-tag.red { background: rgba(123,28,28,0.1); color: var(--blood); border-color: rgba(123,28,28,0.3); }
+
+/* EVIDENCE SIDEBAR */
+.evidence-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.evidence-card {
+  background: var(--parchment);
+  border: 1px solid var(--parchment-deep);
+  border-left: 3px solid var(--brass);
+  padding: 16px;
+}
+
+.evidence-card.red { border-left-color: var(--blood); }
+
+.evidence-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 8px;
+}
+
+.evidence-card.red .evidence-label { color: var(--blood); }
+
+.evidence-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.evidence-text {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--stone);
+}
+
+.redacted {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--ink);
+  height: 0.9em;
+  width: 5em;
+  vertical-align: middle;
+  border-radius: 1px;
+}
+
+/* ═══════════════════════════════════════
+   VOTE SECTION
+═══════════════════════════════════════ */
+.vote-section {
+  background: var(--ink);
+  padding: 70px 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.vote-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(184,134,11,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Decorative corner ornaments */
+.ornament {
+  position: absolute;
+  font-size: 3rem;
+  color: var(--brass);
+  opacity: 0.1;
+  font-family: serif;
+}
+.ornament-tl { top: 20px; left: 30px; }
+.ornament-tr { top: 20px; right: 30px; transform: scaleX(-1); }
+.ornament-bl { bottom: 20px; left: 30px; transform: scaleY(-1); }
+.ornament-br { bottom: 20px; right: 30px; transform: scale(-1); }
+
+.vote-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.vote-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 8px;
+  color: var(--brass);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.vote-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--parchment);
+  margin-bottom: 8px;
+  text-shadow: 0 0 40px rgba(184,134,11,0.2);
+}
+
+.vote-sub {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--parchment-deep);
+  margin-bottom: 40px;
+  opacity: 0.7;
+}
+
+/* VOTE METERS */
+.poll-bar-wrapper {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  height: 14px;
+  overflow: hidden;
+  margin: 0 auto 10px;
+  max-width: 600px;
+  display: flex;
+}
+
+.poll-innocent {
+  background: linear-gradient(to right, #1d5a1d, #2a7a2a);
+  height: 100%;
+  width: 41%;
+  transition: width 2s ease;
+}
+
+.poll-guilty {
+  background: linear-gradient(to right, #7a1515, #9a2020);
+  height: 100%;
+  width: 59%;
+  transition: width 2s ease;
+}
+
+.poll-labels {
+  display: flex;
+  justify-content: space-between;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--parchment-deep);
+  opacity: 0.6;
+}
+
+/* VOTE BUTTONS */
+.vote-cta-row {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.vote-btn {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: clamp(14px, 2.5vw, 20px) clamp(28px, 5vw, 60px);
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  position: relative;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+.btn-innocent {
+  background: linear-gradient(135deg, #1d5a1d, #143d14);
+  color: #7dff7d;
+  box-shadow: 0 4px 30px rgba(29,90,29,0.3), inset 0 1px 0 rgba(125,255,125,0.1);
+}
+
+.btn-innocent:hover {
+  background: linear-gradient(135deg, #246024, #1a4a1a);
+  box-shadow: 0 8px 40px rgba(29,90,29,0.5), inset 0 1px 0 rgba(125,255,125,0.2);
+  transform: translateY(-3px);
+}
+
+.vs-sep {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  color: var(--brass);
+  opacity: 0.5;
+  text-shadow: 0 0 20px rgba(184,134,11,0.4);
+}
+
+.btn-guilty {
+  background: linear-gradient(135deg, #6b0f0f, #4a0a0a);
+  color: #ff7070;
+  box-shadow: 0 4px 30px rgba(107,15,15,0.3), inset 0 1px 0 rgba(255,112,112,0.1);
+}
+
+.btn-guilty:hover {
+  background: linear-gradient(135deg, #8a1515, #601010);
+  box-shadow: 0 8px 40px rgba(107,15,15,0.5), inset 0 1px 0 rgba(255,112,112,0.2);
+  transform: translateY(-3px);
+}
+
+/* TICKET INFO */
+.ticket-details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ticket-pill {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--parchment-deep);
+  opacity: 0.5;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticket-pill::before { content: '◆'; color: var(--brass); opacity: 0.6; }
+
+/* COUNTDOWN */
+.countdown-block {
+  margin: 40px auto 0;
+  border: 1px solid rgba(184,134,11,0.2);
+  max-width: 500px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.count-unit {
+  text-align: center;
+}
+
+.count-number {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--brass-bright);
+  text-shadow: 0 0 20px rgba(212,160,23,0.4);
+  display: block;
+  line-height: 1;
+}
+
+.count-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--parchment-deep);
+  opacity: 0.4;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+.count-divider {
+  align-self: center;
+  font-size: 1.5rem;
+  color: var(--brass);
+  opacity: 0.3;
+  padding-top: 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+}
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════ */
+.how-section {
+  background: var(--parchment-dark);
+  padding: 80px 5%;
+  border-top: 3px double var(--parchment-deep);
+  border-bottom: 3px double var(--parchment-deep);
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 50px auto 0;
+}
+
+.how-card {
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+}
+
+.how-card::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 30%; bottom: 30%;
+  width: 1px;
+  background: var(--parchment-deep);
+  opacity: 0.5;
+}
+
+.how-card:last-child::after { display: none; }
+
+.how-number {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 3rem;
+  color: var(--blood);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.how-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.how-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.how-text {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--stone);
+}
+
+/* ═══════════════════════════════════════
+   PRIZE POOL
+═══════════════════════════════════════ */
+.prize-section {
+  background: var(--cream);
+  padding: 80px 5%;
+}
+
+.prize-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 900px;
+  margin: 50px auto 0;
+  background: var(--parchment-deep);
+}
+
+.prize-card {
+  background: var(--cream);
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.prize-pct {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.prize-pct.winners { color: var(--verdict-green); }
+.prize-pct.charity { color: var(--blood); }
+.prize-pct.team { color: var(--brass); }
+
+.prize-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: var(--stone);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.prize-desc {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--stone-light);
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: var(--ink);
+  padding: 50px 5% 30px;
+  border-top: 2px solid var(--brass);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-brand .masthead-f {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: var(--parchment);
+  letter-spacing: 3px;
+}
+
+.footer-brand .masthead-f span { color: var(--brass-bright); }
+
+.footer-brand p {
+  font-size: 0.78rem;
+  color: var(--parchment-deep);
+  opacity: 0.5;
+  margin-top: 8px;
+  max-width: 220px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--brass);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--parchment-deep);
+  opacity: 0.5;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: opacity 0.2s;
+}
+
+.footer-col a:hover { opacity: 0.9; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.7rem;
+  color: var(--parchment-deep);
+  opacity: 0.3;
+  letter-spacing: 1px;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-link {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--parchment-deep);
+  opacity: 0.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+}
+
+.social-link:hover { opacity: 0.8; }
+
+/* PAGE ENTRY ANIMATION */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .dossier-grid { grid-template-columns: 1fr; }
+  .how-grid { grid-template-columns: repeat(2, 1fr); }
+  .prize-grid { grid-template-columns: 1fr; }
+  .how-card::after { display: none; }
+  .nav-links { display: none; }
+  .dossier-body { column-count: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BID<span>4</span>ME.IO</div>
+  <ul class="nav-links">
+    <li><a href="#dossier">Dossier</a></li>
+    <li><a href="#vote">Vote</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#prizes">Prizes</a></li>
+  </ul>
+  <button class="nav-cta">Connect Wallet</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="light-rays">
+    <div class="ray ray-1"></div>
+    <div class="ray ray-2"></div>
+    <div class="ray ray-3"></div>
+    <div class="ray ray-4"></div>
+    <div class="ray ray-5"></div>
+  </div>
+
+  <div class="hero-banner">
+    <div class="edition-line">Week I · Season I · The People vs. History</div>
+    <div class="masthead">BID<span class="four">4</span>ME<span class="io">.IO</span></div>
+    <div class="masthead-rule"></div>
+    <div class="tagline-main">The Trial of the Century — You Are the Jury</div>
+  </div>
+
+  <div class="stage-scene">
+    <svg viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Stage wood gradient -->
+        <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#8B6A3A"/>
+          <stop offset="40%" style="stop-color:#7a5a2a"/>
+          <stop offset="100%" style="stop-color:#4a3515"/>
+        </linearGradient>
+        <!-- Stage front face -->
+        <linearGradient id="woodFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#5a4020"/>
+          <stop offset="100%" style="stop-color:#2a1a08"/>
+        </linearGradient>
+        <!-- Curtain gradient left -->
+        <linearGradient id="curtL" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#3a0808;stop-opacity:1"/>
+          <stop offset="70%" style="stop-color:#6b1a08;stop-opacity:0.8"/>
+          <stop offset="100%" style="stop-color:#8b3010;stop-opacity:0"/>
+        </linearGradient>
+        <!-- Curtain gradient right -->
+        <linearGradient id="curtR" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#8b3010;stop-opacity:0"/>
+          <stop offset="30%" style="stop-color:#6b1a08;stop-opacity:0.8"/>
+          <stop offset="100%" style="stop-color:#3a0808;stop-opacity:1"/>
+        </linearGradient>
+        <!-- Warm ambient light -->
+        <radialGradient id="stageLight" cx="50%" cy="0%" r="80%">
+          <stop offset="0%" style="stop-color:#E8A020;stop-opacity:0.12"/>
+          <stop offset="100%" style="stop-color:#E8A020;stop-opacity:0"/>
+        </radialGradient>
+        <!-- Torch glow -->
+        <radialGradient id="torchGlow1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#E8A020;stop-opacity:0.25"/>
+          <stop offset="100%" style="stop-color:#E8A020;stop-opacity:0"/>
+        </radialGradient>
+        <radialGradient id="torchGlow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#E8A020;stop-opacity:0.25"/>
+          <stop offset="100%" style="stop-color:#E8A020;stop-opacity:0"/>
+        </radialGradient>
+        <filter id="softBlur">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+        <filter id="figureGlow">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- AMBIENT STAGE LIGHT from above -->
+      <ellipse cx="700" cy="100" rx="600" ry="300" fill="url(#stageLight)"/>
+
+      <!-- CURTAINS -->
+      <rect x="0" y="0" width="280" height="520" fill="url(#curtL)"/>
+      <rect x="1120" y="0" width="280" height="520" fill="url(#curtR)"/>
+      <!-- Curtain fold lines -->
+      <line x1="60" y1="0" x2="40" y2="520" stroke="rgba(80,15,5,0.4)" stroke-width="3"/>
+      <line x1="120" y1="0" x2="100" y2="520" stroke="rgba(80,15,5,0.3)" stroke-width="2"/>
+      <line x1="180" y1="0" x2="160" y2="520" stroke="rgba(80,15,5,0.2)" stroke-width="2"/>
+      <line x1="1340" y1="0" x2="1360" y2="520" stroke="rgba(80,15,5,0.4)" stroke-width="3"/>
+      <line x1="1280" y1="0" x2="1300" y2="520" stroke="rgba(80,15,5,0.3)" stroke-width="2"/>
+      <line x1="1220" y1="0" x2="1240" y2="520" stroke="rgba(80,15,5,0.2)" stroke-width="2"/>
+
+      <!-- TORCH GLOWS -->
+      <ellipse cx="230" cy="280" rx="180" ry="200" fill="url(#torchGlow1)"/>
+      <ellipse cx="1170" cy="280" rx="180" ry="200" fill="url(#torchGlow2)"/>
+
+      <!-- ARCH / PROSCENIUM top frame -->
+      <path d="M0,0 L0,60 Q200,20 700,0 Q1200,20 1400,60 L1400,0 Z" fill="rgba(30,15,5,0.7)"/>
+      <!-- Gold arch trim -->
+      <path d="M0,55 Q200,18 700,2 Q1200,18 1400,55" stroke="#B8860B" stroke-width="2" fill="none" opacity="0.5"/>
+
+      <!-- GALLOWS / ROPE hanging from arch center -->
+      <line x1="700" y1="0" x2="700" y2="55" stroke="#3a2a10" stroke-width="3" opacity="0.5"/>
+      <line x1="660" y1="0" x2="700" y2="0" stroke="#3a2a10" stroke-width="3" opacity="0.4"/>
+      <path d="M697,55 Q700,90 703,55" stroke="#4a3a20" stroke-width="2" fill="none" opacity="0.4"/>
+      <ellipse cx="700" cy="95" rx="12" ry="15" fill="none" stroke="#4a3a20" stroke-width="2" opacity="0.35"/>
+
+      <!-- STAGE FLOOR - planks -->
+      <rect x="200" y="350" width="1000" height="170" fill="url(#woodGrad)"/>
+      <!-- Plank lines horizontal -->
+      <line x1="200" y1="385" x2="1200" y2="385" stroke="#5a4020" stroke-width="1.5" opacity="0.5"/>
+      <line x1="200" y1="420" x2="1200" y2="420" stroke="#5a4020" stroke-width="1.5" opacity="0.5"/>
+      <line x1="200" y1="455" x2="1200" y2="455" stroke="#5a4020" stroke-width="1.5" opacity="0.5"/>
+      <line x1="200" y1="490" x2="1200" y2="490" stroke="#3a2a10" stroke-width="1" opacity="0.4"/>
+      <!-- Vertical board lines -->
+      <line x1="350" y1="350" x2="350" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <line x1="500" y1="350" x2="500" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <line x1="650" y1="350" x2="650" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <line x1="800" y1="350" x2="800" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <line x1="950" y1="350" x2="950" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <line x1="1100" y1="350" x2="1100" y2="520" stroke="#5a4020" stroke-width="1" opacity="0.3"/>
+      <!-- Stage edge highlight -->
+      <rect x="200" y="347" width="1000" height="5" fill="#C8860A" opacity="0.35"/>
+      <!-- Stage front -->
+      <rect x="200" y="515" width="1000" height="5" fill="url(#woodFront)"/>
+
+      <!-- TORCH LEFT -->
+      <rect x="218" y="260" width="10" height="55" rx="3" fill="#4a3015"/>
+      <ellipse cx="223" cy="258" rx="12" ry="6" fill="#5a3a18"/>
+      <!-- Flame left -->
+      <ellipse cx="223" cy="244" rx="9" ry="16" fill="#E8A020" opacity="0.7">
+        <animate attributeName="ry" values="16;14;17;13;16" dur="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.85;0.6;0.9;0.7" dur="0.3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="222" cy="248" rx="5" ry="9" fill="#FFD060" opacity="0.8">
+        <animate attributeName="cx" values="222;224;221;223;222" dur="0.35s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- TORCH RIGHT -->
+      <rect x="1172" y="260" width="10" height="55" rx="3" fill="#4a3015"/>
+      <ellipse cx="1177" cy="258" rx="12" ry="6" fill="#5a3a18"/>
+      <!-- Flame right -->
+      <ellipse cx="1177" cy="244" rx="9" ry="16" fill="#E8A020" opacity="0.7">
+        <animate attributeName="ry" values="16;18;13;16;15" dur="0.45s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.6;0.9;0.75;0.7" dur="0.35s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1177" cy="248" rx="5" ry="9" fill="#FFD060" opacity="0.8">
+        <animate attributeName="cx" values="1177;1175;1179;1176;1177" dur="0.4s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- JUDGE (left figure) -->
+      <g transform="translate(310,130)" filter="url(#figureGlow)">
+        <!-- Judicial wig (white/grey) -->
+        <ellipse cx="65" cy="48" rx="32" ry="18" fill="#D4C9A8" opacity="0.9"/>
+        <circle cx="42" cy="52" r="12" fill="#C8BDA0"/>
+        <circle cx="55" cy="44" r="11" fill="#D4C9A8"/>
+        <circle cx="68" cy="40" r="12" fill="#C8BDA0"/>
+        <circle cx="80" cy="44" r="11" fill="#D4C9A8"/>
+        <circle cx="90" cy="52" r="10" fill="#C8BDA0"/>
+        <!-- Wig curls row 2 -->
+        <circle cx="48" cy="65" r="9" fill="#BDB2A0"/>
+        <circle cx="65" cy="58" r="10" fill="#C8BDA0"/>
+        <circle cx="82" cy="65" r="9" fill="#BDB2A0"/>
+        <!-- Face -->
+        <ellipse cx="65" cy="82" rx="22" ry="26" fill="#C49A70"/>
+        <!-- features -->
+        <ellipse cx="57" cy="78" rx="4" ry="3" fill="#7a5535" opacity="0.6"/>
+        <ellipse cx="73" cy="78" rx="4" ry="3" fill="#7a5535" opacity="0.6"/>
+        <path d="M57,92 Q65,98 73,92" stroke="#8a6040" stroke-width="2" fill="none"/>
+        <ellipse cx="65" cy="85" rx="3" ry="4" fill="#B88060" opacity="0.5"/>
+        <!-- Judicial robe (dark) -->
+        <path d="M25,108 L42,108 L48,230 L82,230 L88,108 L105,108 L118,240 L12,240 Z" fill="#1a1208"/>
+        <!-- White collar/bib -->
+        <path d="M42,108 Q65,120 88,108 L84,132 Q65,140 46,132 Z" fill="#E8DFC8"/>
+        <!-- Robe detail - buttons -->
+        <circle cx="65" cy="145" r="3" fill="#2a1f0d"/>
+        <circle cx="65" cy="165" r="3" fill="#2a1f0d"/>
+        <circle cx="65" cy="185" r="3" fill="#2a1f0d"/>
+        <!-- Gavel arm extended -->
+        <line x1="90" y1="155" x2="145" y2="125" stroke="#2a1a08" stroke-width="10" stroke-linecap="round"/>
+        <!-- Gavel head -->
+        <rect x="138" y="110" width="35" height="18" rx="5" fill="#4a3015"/>
+        <rect x="138" y="108" width="35" height="6" rx="2" fill="#7a5a2a"/>
+        <!-- Label -->
+        <text x="65" y="262" text-anchor="middle" font-family="Cinzel" font-size="10" fill="#B8860B" letter-spacing="2" opacity="0.8">THE JUDGE</text>
+      </g>
+
+      <!-- EPSTEIN (center - the accused) -->
+      <g transform="translate(545,70)">
+        <!-- Spotlight cone on Epstein -->
+        <path d="M155,-70 L55,280 L255,280 Z" fill="rgba(232,180,60,0.06)"/>
+
+        <!-- Body (suit) -->
+        <path d="M70,162 L85,160 L95,310 L215,310 L225,160 L240,162 L255,310 L55,310 Z" fill="#2a2520"/>
+        <!-- Suit jacket lapels -->
+        <path d="M85,160 Q155,185 225,160 L215,185 Q155,195 95,185 Z" fill="#1a1510"/>
+        <!-- White shirt showing -->
+        <path d="M120,160 Q155,175 190,160 L185,185 Q155,190 125,185 Z" fill="#E8DFC8" opacity="0.9"/>
+        <!-- Tie -->
+        <path d="M147,163 L163,163 L168,220 L155,228 L142,220 Z" fill="#7B1C1C" opacity="0.85"/>
+        <polygon points="155,228 145,215 165,215" fill="#5a1515" opacity="0.85"/>
+        <!-- Suit details - pocket square -->
+        <rect x="88" y="180" width="20" height="10" rx="1" fill="#E8DFC8" opacity="0.5"/>
+
+        <!-- HEAD - Epstein likeness (caricature/silhouette style) -->
+        <!-- Neck -->
+        <rect x="133" y="130" width="44" height="34" rx="5" fill="#C08050"/>
+        <!-- Head shape -->
+        <ellipse cx="155" cy="100" rx="48" ry="55" fill="#C08050"/>
+        <!-- Hair (receding, greying) -->
+        <path d="M107,80 Q107,35 155,30 Q203,35 203,80 Q190,55 155,48 Q120,55 107,80 Z" fill="#3a3028"/>
+        <!-- Receding hairline sides -->
+        <path d="M107,80 Q110,65 122,72" fill="#C08050"/>
+        <path d="M203,80 Q200,65 188,72" fill="#C08050"/>
+        <!-- Face features -->
+        <!-- Eyebrows -->
+        <path d="M120,80 Q134,75 142,78" stroke="#2a2015" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M168,78 Q176,75 190,80" stroke="#2a2015" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <ellipse cx="133" cy="90" rx="10" ry="7" fill="#1a1208"/>
+        <ellipse cx="177" cy="90" rx="10" ry="7" fill="#1a1208"/>
+        <circle cx="133" cy="90" r="5" fill="#1a0f05"/>
+        <circle cx="177" cy="90" r="5" fill="#1a0f05"/>
+        <!-- Eye whites -->
+        <ellipse cx="128" cy="89" rx="4" ry="3" fill="rgba(240,225,200,0.3)"/>
+        <ellipse cx="172" cy="89" rx="4" ry="3" fill="rgba(240,225,200,0.3)"/>
+        <!-- Nose -->
+        <path d="M148,100 L143,120 Q155,125 167,120 L162,100" fill="#B07040" stroke="#A06030" stroke-width="1"/>
+        <!-- Mouth - slight smirk -->
+        <path d="M135,130 Q155,140 175,130" stroke="#8a5535" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M168,130 Q175,132 178,128" stroke="#7a4525" stroke-width="2" fill="none"/>
+        <!-- Jowl shading -->
+        <ellipse cx="115" cy="115" rx="12" ry="18" fill="#B07040" opacity="0.4"/>
+        <ellipse cx="195" cy="115" rx="12" ry="18" fill="#B07040" opacity="0.4"/>
+        <!-- Ear -->
+        <ellipse cx="107" cy="105" rx="10" ry="14" fill="#B87848"/>
+        <ellipse cx="203" cy="105" rx="10" ry="14" fill="#B87848"/>
+
+        <!-- CHAINS on wrists -->
+        <line x1="70" y1="190" x2="30" y2="240" stroke="#8a7a5a" stroke-width="4"/>
+        <circle cx="28" cy="244" r="10" fill="none" stroke="#8a7a5a" stroke-width="3"/>
+        <line x1="240" y1="190" x2="280" y2="240" stroke="#8a7a5a" stroke-width="4"/>
+        <circle cx="282" cy="244" r="10" fill="none" stroke="#8a7a5a" stroke-width="3"/>
+
+        <!-- NAME PLATE on podium -->
+        <rect x="75" y="318" width="160" height="28" rx="2" fill="#1a1208" stroke="#B8860B" stroke-width="1"/>
+        <text x="155" y="330" text-anchor="middle" font-family="Cinzel" font-size="7" fill="#B8860B" letter-spacing="2">JEFFREY EPSTEIN</text>
+        <text x="155" y="340" text-anchor="middle" font-family="Cinzel" font-size="6" fill="#7B1C1C" letter-spacing="3">THE ACCUSED</text>
+      </g>
+
+      <!-- EXECUTIONER (right) -->
+      <g transform="translate(930,130)" filter="url(#figureGlow)">
+        <!-- Black hood -->
+        <ellipse cx="65" cy="45" rx="35" ry="42" fill="#0d0d0d"/>
+        <!-- Hood point top -->
+        <polygon points="65,0 45,35 85,35" fill="#0d0d0d"/>
+        <!-- Eye slit red glow -->
+        <rect x="38" y="40" width="54" height="8" rx="4" fill="#7B1C1C" opacity="0.5"/>
+        <rect x="40" y="41" width="50" height="6" rx="3" fill="#A82020" opacity="0.2"/>
+        <!-- Body - dark robe -->
+        <path d="M15,87 L30,87 L36,245 L94,245 L100,87 L115,87 L130,260 L0,260 Z" fill="#080808"/>
+        <!-- Belt with buckle -->
+        <rect x="20" y="150" width="90" height="10" rx="2" fill="#2a2010"/>
+        <rect x="50" y="148" width="25" height="14" rx="2" fill="#3a3020"/>
+        <rect x="55" y="151" width="15" height="8" rx="1" fill="#B8860B" opacity="0.5"/>
+        <!-- AXE - held high right -->
+        <line x1="95" y1="100" x2="160" y2="40" stroke="#2a2010" stroke-width="12" stroke-linecap="round"/>
+        <!-- Axe head -->
+        <path d="M148,20 L185,8 L175,58 L142,52 Z" fill="#3a3828"/>
+        <!-- Axe blade edge -->
+        <path d="M183,8 L192,6 L180,58 L175,58 Z" fill="#5a5848"/>
+        <!-- Edge glint -->
+        <line x1="192" y1="6" x2="180" y2="58" stroke="#C8A030" stroke-width="1.5" opacity="0.5"/>
+        <!-- Blood drip on axe (subtle) -->
+        <circle cx="188" cy="28" r="3" fill="#7B1C1C" opacity="0.6"/>
+        <ellipse cx="189" cy="36" rx="2" ry="5" fill="#7B1C1C" opacity="0.4"/>
+        <!-- Label -->
+        <text x="65" y="280" text-anchor="middle" font-family="Cinzel" font-size="10" fill="#7B1C1C" letter-spacing="2" opacity="0.8">EXECUTIONER</text>
+      </g>
+
+      <!-- Spotlight pool on stage for Epstein -->
+      <ellipse cx="700" cy="360" rx="130" ry="30" fill="#E8A020" opacity="0.08"/>
+
+      <!-- AUDIENCE silhouettes (bottom) -->
+      <!-- Row of head shapes at very bottom suggesting a crowd -->
+      <ellipse cx="150" cy="515" rx="35" ry="20" fill="rgba(20,12,5,0.7)"/>
+      <ellipse cx="280" cy="518" rx="30" ry="17" fill="rgba(20,12,5,0.6)"/>
+      <ellipse cx="420" cy="516" rx="33" ry="19" fill="rgba(20,12,5,0.7)"/>
+      <ellipse cx="560" cy="519" rx="28" ry="16" fill="rgba(20,12,5,0.6)"/>
+      <ellipse cx="700" cy="515" rx="35" ry="20" fill="rgba(20,12,5,0.8)"/>
+      <ellipse cx="840" cy="519" rx="28" ry="16" fill="rgba(20,12,5,0.6)"/>
+      <ellipse cx="980" cy="516" rx="33" ry="19" fill="rgba(20,12,5,0.7)"/>
+      <ellipse cx="1120" cy="518" rx="30" ry="17" fill="rgba(20,12,5,0.6)"/>
+      <ellipse cx="1250" cy="515" rx="35" ry="20" fill="rgba(20,12,5,0.7)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker-bar">
+  <div class="ticker-label">⚖ BREAKING</div>
+  <div class="ticker-track">
+    <div class="ticker-content">
+      <span>TRIAL OPENS SUNDAY — Cast your verdict before midnight</span>
+      <span>Prize pool now at 48,320 USDT — Growing fast</span>
+      <span>Quadratic voting active — One voice, fair weight</span>
+      <span>15% of all proceeds donated to children's charities this week</span>
+      <span>Epstein on trial — The island, the list, the truth</span>
+      <span>Evidence files unsealed — Review the full OSINT dossier</span>
+      <span>TRIAL OPENS SUNDAY — Cast your verdict before midnight</span>
+      <span>Prize pool now at 48,320 USDT — Growing fast</span>
+      <span>Quadratic voting active — One voice, fair weight</span>
+      <span>15% of all proceeds donated to children's charities this week</span>
+      <span>Epstein on trial — The island, the list, the truth</span>
+      <span>Evidence files unsealed — Review the full OSINT dossier</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DOSSIER ═══ -->
+<section id="dossier" class="dossier-section">
+  <div class="section-rule fade-up">
+    <div class="section-title">⚖ The Dossier · Week I</div>
+  </div>
+
+  <div class="dossier-grid">
+
+    <!-- ACCUSED CARD -->
+    <div class="accused-card fade-up">
+      <div class="accused-photo-frame">
+        <div class="epstein-figure">
+          <!-- CSS portrait -->
+          <div style="position:relative; width:120px; height:150px; background:linear-gradient(135deg,#2a2520,#1a1510); border-radius:4px; display:flex; flex-direction:column; align-items:center; padding-top:20px; overflow:hidden;">
+            <!-- suit -->
+            <div style="width:100px;height:120px;background:#1a1510;clip-path:polygon(20% 0%,80% 0%,92% 100%,8% 100%);position:absolute;bottom:0;"></div>
+            <!-- shirt -->
+            <div style="width:36px;height:60px;background:#d4cba8;clip-path:polygon(30% 0%,70% 0%,80% 100%,20% 100%);position:absolute;bottom:0;opacity:0.6;"></div>
+            <!-- tie -->
+            <div style="width:12px;height:55px;background:#7b1c1c;clip-path:polygon(30% 0%,70% 0%,90% 100%,10% 100%);position:absolute;bottom:0;opacity:0.85;"></div>
+            <!-- head -->
+            <div style="width:68px;height:75px;background:#c08050;border-radius:50%;position:absolute;top:12px;"></div>
+            <!-- hair -->
+            <div style="width:68px;height:35px;background:#2a2010;border-radius:50% 50% 0 0;position:absolute;top:12px;"></div>
+          </div>
+        </div>
+        <div class="photo-vignette"></div>
+      </div>
+
+      <div class="accused-name">Jeffrey<br>Epstein</div>
+      <div class="accused-years">1953 — 2019 · American</div>
+      <div class="accused-charges">
+        <div class="charge-item">Sex trafficking of minors</div>
+        <div class="charge-item">Operation of private island <span class="redacted">███████</span></div>
+        <div class="charge-item">Connections to <span class="redacted">██ heads of state</span></div>
+        <div class="charge-item">Mysterious death in federal custody</div>
+        <div class="charge-item">The client list — still unreleased</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="osint-tags">
+          <span class="osint-tag red">Little Saint James</span>
+          <span class="osint-tag red">Flight Logs</span>
+          <span class="osint-tag">Mossad Links</span>
+          <span class="osint-tag">Maxwell</span>
+          <span class="osint-tag red">Suicide?</span>
+          <span class="osint-tag">The List</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER EDITORIAL -->
+    <div class="center-dossier fade-up">
+      <div class="dossier-headline">The Man Who Knew Too Much — Or Too Many</div>
+      <div class="dossier-subhead">Was Jeffrey Epstein a lone predator, a state-sponsored intelligence asset, or the world's most sophisticated blackmail operation?</div>
+
+      <div class="dossier-body">
+        <p class="drop-cap">For decades, Jeffrey Epstein moved through the highest circles of power — heads of state, Nobel laureates, royalty, and billionaires all found their way onto his planes and to his private island. He died in a federal jail cell in August 2019, with the cameras turned off, two guards asleep, and the cell-check logs falsified.</p>
+
+        <p>His financier credentials were never adequately explained. He managed money for the ultra-wealthy yet no legitimate trading records were ever produced. What he had instead was access — and the meticulous documentation of what happened when powerful men visited Little Saint James.</p>
+
+        <p>Ghislaine Maxwell was convicted. Dozens of women gave testimony. The client list — subpoenaed, partially released, partially <span class="redacted">████████████</span> — names names that have never faced justice. The guards were charged, then quietly had charges dropped.</p>
+
+        <p>His conviction in 2008 resulted in a sweetheart plea deal negotiated by Alexander Acosta, who would later become a cabinet secretary. The deal was later ruled illegal. Epstein served 13 months in a private wing, allowed to leave for "work" six days a week.</p>
+
+        <p>Now the crowd decides. Review the evidence. Study the connections. Cast your verdict. Is this a man who acted alone — or is justice still outstanding for those who remain protected?</p>
+      </div>
+    </div>
+
+    <!-- EVIDENCE SIDEBAR -->
+    <div class="evidence-sidebar fade-up">
+      <div class="evidence-card red">
+        <div class="evidence-label">Exhibit A — The Island</div>
+        <div class="evidence-title">Little Saint James, USVI</div>
+        <div class="evidence-text">A private island with a mysterious blue-and-white-striped structure. Visitor logs obtained through litigation name <span class="redacted">██████████</span> on 27+ documented visits.</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-label">Exhibit B — Flight Logs</div>
+        <div class="evidence-title">Lolita Express Manifests</div>
+        <div class="evidence-text">Flight manifests from Epstein's private Boeing 727 show connections across six continents. Passengers include <span class="redacted">███</span> sitting presidents and <span class="redacted">█████</span> European royals.</div>
+      </div>
+
+      <div class="evidence-card red">
+        <div class="evidence-label">Exhibit C — The Network</div>
+        <div class="evidence-title">Intelligence Ties</div>
+        <div class="evidence-text">Former Israeli PM Ehud Barak visited Epstein's New York mansion over 30 times after his conviction. Epstein told journalist Michael Wolff he worked for <span class="redacted">████████</span>.</div>
+      </div>
+
+      <div class="evidence-card">
+        <div class="evidence-label">Exhibit D — The Death</div>
+        <div class="evidence-title">MCC New York, Aug 10, 2019</div>
+        <div class="evidence-text">Pathologist Dr. Michael Baden, hired by Epstein's brother, concluded the injuries were more consistent with homicidal strangulation than suicide. Both guards were asleep. Camera malfunctioned.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ VOTE ═══ -->
+<section id="vote" class="vote-section">
+  <div class="ornament ornament-tl">❧</div>
+  <div class="ornament ornament-tr">❧</div>
+  <div class="ornament ornament-bl">❧</div>
+  <div class="ornament ornament-br">❧</div>
+
+  <div class="vote-inner">
+    <div class="vote-eyebrow">The Verdict Is Yours</div>
+    <div class="vote-headline">Innocent or Guilty?</div>
+    <div class="vote-sub">3 USDT per vote · Quadratic voting · Winners share 70% of the pool</div>
+
+    <div class="poll-bar-wrapper">
+      <div class="poll-innocent"></div>
+      <div class="poll-guilty"></div>
+    </div>
+    <div class="poll-labels">
+      <span>41% Innocent · 2,847 votes</span>
+      <span>59% Guilty · 4,091 votes</span>
+    </div>
+
+    <div class="vote-cta-row">
+      <button class="vote-btn btn-innocent">⚖ He Was Innocent</button>
+      <div class="vs-sep">VS</div>
+      <button class="vote-btn btn-guilty">☠ He Was Guilty</button>
+    </div>
+
+    <div class="ticket-details">
+      <div class="ticket-pill">3 USDT · USDC · DAI per ticket</div>
+      <div class="ticket-pill">Winners share 70% of pool</div>
+      <div class="ticket-pill">15% to charity</div>
+      <div class="ticket-pill">Arbitrum network</div>
+    </div>
+
+    <div class="countdown-block">
+      <div class="count-unit">
+        <span class="count-number" id="cDays">06</span>
+        <span class="count-label">Days</span>
+      </div>
+      <div class="count-unit count-divider" style="display:flex;align-items:center;justify-content:center;color:#B8860B;opacity:0.3;font-size:2rem;">:</div>
+      <div class="count-unit">
+        <span class="count-number" id="cHours">14</span>
+        <span class="count-label">Hours</span>
+      </div>
+      <div class="count-unit count-divider" style="display:flex;align-items:center;justify-content:center;color:#B8860B;opacity:0.3;font-size:2rem;">:</div>
+      <div class="count-unit">
+        <span class="count-number" id="cMins">33</span>
+        <span class="count-label">Minutes</span>
+      </div>
+      <div class="count-unit count-divider" style="display:flex;align-items:center;justify-content:center;color:#B8860B;opacity:0.3;font-size:2rem;">:</div>
+      <div class="count-unit">
+        <span class="count-number" id="cSecs">47</span>
+        <span class="count-label">Seconds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how" class="how-section">
+  <div class="section-rule fade-up">
+    <div class="section-title">⚙ How It Works</div>
+  </div>
+
+  <div class="how-grid">
+    <div class="how-card fade-up">
+      <div class="how-number">I</div>
+      <div class="how-icon">🔍</div>
+      <div class="how-title">Study the Dossier</div>
+      <div class="how-text">Each week a new historical figure takes the stand. Review the OSINT evidence, the documents, the connections. Form your verdict.</div>
+    </div>
+    <div class="how-card fade-up" style="transition-delay:0.1s">
+      <div class="how-number">II</div>
+      <div class="how-icon">🗳</div>
+      <div class="how-title">Cast Your Vote</div>
+      <div class="how-text">Connect your wallet. Each ticket costs 3 USDT, USDC, or DAI. Quadratic voting ensures your voice isn't overwhelmed by whales.</div>
+    </div>
+    <div class="how-card fade-up" style="transition-delay:0.2s">
+      <div class="how-number">III</div>
+      <div class="how-icon">⚖</div>
+      <div class="how-title">The Verdict Drops</div>
+      <div class="how-text">On Sunday at midnight, voting closes. The majority verdict is declared. The figure walks free — or meets the executioner's axe.</div>
+    </div>
+    <div class="how-card fade-up" style="transition-delay:0.3s">
+      <div class="how-number">IV</div>
+      <div class="how-icon">💰</div>
+      <div class="how-title">Winners Collect</div>
+      <div class="how-text">70% of the entire pool is split among those who voted with the majority. 15% goes to a verified charity. Justice has a price.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRIZES ═══ -->
+<section id="prizes" class="prize-section">
+  <div class="section-rule fade-up">
+    <div class="section-title">💰 The Prize Structure</div>
+  </div>
+
+  <div class="prize-grid fade-up">
+    <div class="prize-card">
+      <div class="prize-pct winners">70%</div>
+      <div class="prize-name">To the Winners</div>
+      <div class="prize-desc">Divided proportionally among all who voted with the majority verdict. Vote right, get paid. Justice is lucrative.</div>
+    </div>
+    <div class="prize-card">
+      <div class="prize-pct charity">15%</div>
+      <div class="prize-name">To Charity</div>
+      <div class="prize-desc">Every trial funds verified charities. No matter the verdict, a portion of the pool goes to feeding the poor and protecting children.</div>
+    </div>
+    <div class="prize-card">
+      <div class="prize-pct team">15%</div>
+      <div class="prize-name">Protocol</div>
+      <div class="prize-desc">Sustains development, OSINT research, legal operations, and the ongoing curation of history's most controversial figures.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="masthead-f">BID<span>4</span>ME.IO</div>
+      <p>The court of public opinion, now on-chain. History's villains and heroes — judged by the crowd, rewarded by the smart contract.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Protocol</h4>
+      <a href="#">Whitepaper</a>
+      <a href="#">Smart Contract</a>
+      <a href="#">Audit Report</a>
+      <a href="#">DAO Governance</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="#">Telegram</a>
+      <a href="#">Discord</a>
+      <a href="#">Twitter / X</a>
+      <a href="#">Arbitrum</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Charity Partners</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bid4Me Protocol · Deployed on Arbitrum · Not financial advice · For entertainment purposes</p>
+    <div class="social-links">
+      <a href="#" class="social-link">Twitter</a>
+      <a href="#" class="social-link">Telegram</a>
+      <a href="#" class="social-link">Discord</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// === COUNTDOWN ===
+function updateCountdown() {
+  const now = new Date();
+  const nextSunday = new Date();
+  nextSunday.setDate(now.getDate() + (7 - now.getDay()) % 7 || 7);
+  nextSunday.setHours(23, 59, 59, 0);
+  
+  let diff = Math.floor((nextSunday - now) / 1000);
+  if (diff < 0) diff = 0;
+
+  const d = Math.floor(diff / 86400);
+  const h = Math.floor((diff % 86400) / 3600);
+  const m = Math.floor((diff % 3600) / 60);
+  const s = diff % 60;
+
+  document.getElementById('cDays').textContent = String(d).padStart(2,'0');
+  document.getElementById('cHours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cMins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cSecs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// === SCROLL FADE IN ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// === VOTE BUTTONS ===
+document.querySelectorAll('.vote-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.style.transform = 'scale(0.96)';
+    setTimeout(() => this.style.transform = '', 200);
+  });
+});
+</script>
+
+</body>
+</html>
